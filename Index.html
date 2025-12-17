@@ -1,0 +1,139 @@
+<!-- My work -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JS Quiz Game</title>
+    <style>
+        /* Ai work */
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            text-align: center;
+        }
+
+        button {
+            padding: 10px;
+            margin: 5px;
+            width: 200px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background: #3498db;
+            color: white;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #2980b9;
+        }
+    </style>
+</head>
+<body>
+
+<div id="app"></div>
+<script>
+    /* My work: Entire quiz is handled by JS */
+
+    // Quiz questions and answers
+    /* My work */
+    const questions = {
+        sports: [
+            { q: "How many players in a football team?", a: ["9","10","11","12"], c: 2 },
+            { q: "Which sport uses a bat?", a: ["Football","Cricket","Swimming","Running"], c: 1 },
+            { q: "Messi is known for?", a: ["Basketball","Tennis","Football","Golf"], c: 2 },
+            { q: "How many halves in football?", a: ["1","2","3","4"], c: 1 },
+            { q: "Which sport uses a hoop?", a: ["Basketball","Rugby","Cricket","Tennis"], c: 0 }
+        ],
+        history: [
+            { q: "Who discovered America?", a: ["Columbus","Newton","Einstein","Da Vinci"], c: 0 },
+            { q: "WW2 ended in?", a: ["1940","1942","1945","1950"], c: 2 },
+            { q: "First president of USA?", a: ["Lincoln","Washington","Obama","Trump"], c: 1 },
+            { q: "Pyramids are in?", a: ["Mexico","India","Egypt","China"], c: 2 },
+            { q: "Roman Empire was in?", a: ["Asia","Africa","Europe","Australia"], c: 2 }
+        ],
+        math: [
+            { q: "5 + 3 = ?", a: ["6","7","8","9"], c: 2 },
+            { q: "10 × 2 = ?", a: ["10","20","30","40"], c: 1 },
+            { q: "12 ÷ 4 = ?", a: ["2","3","4","5"], c: 1 },
+            { q: "9² = ?", a: ["18","81","9","27"], c: 1 },
+            { q: "√16 = ?", a: ["2","3","4","5"], c: 2 }
+        ],
+        science: [
+            { q: "Water formula?", a: ["CO2","H2O","O2","NaCl"], c: 1 },
+            { q: "Planet closest to Sun?", a: ["Earth","Venus","Mars","Mercury"], c: 3 },
+            { q: "Humans breathe?", a: ["Oxygen","Carbon","Nitrogen","Helium"], c: 0 },
+            { q: "Sun is a?", a: ["Planet","Star","Moon","Comet"], c: 1 },
+            { q: "Electricity unit?", a: ["Volt","Meter","Gram","Liter"], c: 0 }
+        ],
+        geography: [
+            { q: "Capital of France?", a: ["Rome","Paris","Berlin","Madrid"], c: 1 },
+            { q: "Largest ocean?", a: ["Atlantic","Indian","Pacific","Arctic"], c: 2 },
+            { q: "Africa is a?", a: ["Country","Island","Continent","City"], c: 2 },
+            { q: "Mount Everest is in?", a: ["China","India","Nepal","Japan"], c: 2 },
+            { q: "Sahara is a?", a: ["River","Forest","Desert","Mountain"], c: 2 }
+        ]
+    };
+
+    /* Ai work */
+    let currentCategory, currentQuestion = 0, score = 0;
+
+    // Create category buttons
+    /* My work */
+    function showCategories() {
+        app.innerHTML = "<h2>Choose a Category</h2>";
+        for (let cat in questions) {
+            let btn = document.createElement("button");
+            btn.innerText = cat.charAt(0).toUpperCase() + cat.slice(1);
+            btn.onclick = () => startQuiz(cat);
+            app.appendChild(btn);
+        }
+    }
+
+    function startQuiz(cat) {
+        currentCategory = questions[cat];
+        currentQuestion = 0;
+        score = 0;
+        showQuestion();
+    }
+
+    /* Ai work */
+    function showQuestion() {
+        app.innerHTML = "";
+        let q = currentCategory[currentQuestion];
+        let h3 = document.createElement("h3");
+        h3.innerText = q.q;
+        app.appendChild(h3);
+
+        q.a.forEach((ans, i) => {
+            let btn = document.createElement("button");
+            btn.innerText = ans;
+            btn.onclick = () => checkAnswer(i);
+            app.appendChild(btn);
+        });
+    }
+
+    /* Ai work */
+    function checkAnswer(i) {
+        if (i === currentCategory[currentQuestion].c) score++;
+        currentQuestion++;
+        if (currentQuestion < currentCategory.length) showQuestion();
+        else endQuiz();
+    }
+
+    /* Ai work */
+    function endQuiz() {
+        app.innerHTML = `<h2>You scored ${score} / 5</h2>`;
+        let btn = document.createElement("button");
+        btn.innerText = "Restart";
+        btn.onclick = showCategories;
+        app.appendChild(btn);
+    }
+
+    // Start
+    /* My work */
+    showCategories();
+</script>
+
+</body>
+</html>
